@@ -1,0 +1,239 @@
+===== #01 ===== 
+C:\lab07
+===== #02 ===== 
+DESKTOP-9LP411S
+desktop-9lp411s\student
+===== #03 ===== 
+ Volume in drive C has no label.
+ Volume Serial Number is 5219-B3D5
+
+ Directory of C:\dojo\logs
+
+11/29/2026  11:29 PM    <DIR>          .
+11/29/2026  11:29 PM    <DIR>          ..
+11/29/2026  11:29 PM             1,071 app.log
+11/29/2026  10:58 PM    <DIR>          old
+               1 File(s)          1,071 bytes
+
+ Directory of C:\dojo\backup
+
+11/29/2026  10:58 PM    <DIR>          .
+11/29/2026  11:29 PM    <DIR>          ..
+               0 File(s)              0 bytes
+               2 Dir(s)  37,882,560,512 bytes free
+===== #04 ===== 
+dojo started
+23:03:15.28
+===== #05 ===== 
+C:\Windows\System32\PING.EXE
+===== #06 ===== 
+   IPv4 Address. . . . . . . . . . . : 192.168.134.132
+   Default Gateway . . . . . . . . . : 192.168.134.2
+===== #07 ===== 
+129
+===== #09 ===== 
+ERROR disk quota exceeded for user1 
+ERROR disk quota exceeded for user2 
+ERROR disk quota exceeded for user3 
+ERROR disk quota exceeded for user4 
+ERROR disk quota exceeded for user5 
+ERROR disk quota exceeded for user6 
+ERROR disk quota exceeded for user7 
+===== #10 ===== 
+11
+===== #11 ===== 
+        1 file(s) copied.
+ Volume in drive C has no label.
+ Volume Serial Number is 5219-B3D5
+
+ Directory of C:\dojo\logs
+
+11/29/2026  11:29 PM             1,071 app.log
+               1 File(s)          1,071 bytes
+
+ Directory of C:\dojo\backup
+
+11/29/2026  11:29 PM             1,071 app.log
+               1 File(s)          1,071 bytes
+               0 Dir(s)  37,881,950,208 bytes free
+===== #12 ===== 
+File Not Found
+===== #13 ===== 
+gateway DOWN 
+===== #15 ===== 
+95 aidos
+88 dana
+79 timur
+72 zarina
+61 bekzat
+===== #16 ===== 
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+dwm.exe                       1052 Console                    1    125,576 K
+svchost.exe                   1164 Services                   0     56,740 K
+MsMpEng.exe                   2976 Services                   0    125,796 K
+explorer.exe                  4760 Console                    1    148,168 K
+SearchHost.exe                2572 Console                    1     75,948 K
+msedgewebview2.exe            6780 Console                    1     89,788 K
+Widgets.exe                   2628 Console                    1     69,072 K
+backgroundTaskHost.exe        2512 Console                    1     62,276 K
+WindowsTerminal.exe           5520 Console                    1     83,568 K
+Notepad.exe                   2900 Console                    1    109,200 K
+===== #17 ===== 
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       516
+  TCP    [::]:135               [::]:0                 LISTENING       516
+INFO: No tasks are running which match the specified criteria.
+===== #18 ===== 
+# Copyright (c) 1993-2009 Microsoft Corp.
+#
+# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.
+#
+# This file contains the mappings of IP addresses to host names. Each
+# entry should be kept on an individual line. The IP address should
+# be placed in the first column followed by the corresponding host name.
+# The IP address and the host name should be separated by at least one
+# space.
+#
+# Additionally, comments (such as these) may be inserted on individual
+# lines or following the machine name denoted by a '#' symbol.
+#
+# For example:
+#
+#      102.54.94.97     rhino.acme.com          # source server
+#       38.25.63.10     x.acme.com              # x client host
+
+# localhost name resolution is handled within DNS itself.
+#	127.0.0.1       localhost
+#	::1             localhost
+
+Ping request could not find host dojo.test. Please check the name and try again.
+===== #19 ===== 
+C:\dojo\errors.txt 16 
+C:\dojo\notes.txt 27 
+C:\dojo\procs.txt 9986 
+C:\dojo\scores.txt 51 
+C:\dojo\backup\app.log 1071 
+C:\dojo\logs\app.log 1071 
+===== #20 ===== 
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Monday, November 30, 2026 12:05:30 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	  New Dir          1	C:\dojo\logs\
+	    New File  		    1071	app.log
+100%  
+	  New Dir          0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         2         0         0         0         0
+   Files :         1         1         0         0         0         0
+   Bytes :     1.0 k     1.0 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             214,200 Bytes/sec.
+   Speed :              12.257 MegaBytes/min.
+   Ended : Monday, November 30, 2026 12:05:30 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Monday, November 30, 2026 12:05:30 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   2	C:\dojo\logs\
+	    New File  		       7	new.txt
+100%  
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         2         1         1         0         0         0
+   Bytes :     1.0 k         7     1.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :               1,166 Bytes/sec.
+   Speed :               0.067 MegaBytes/min.
+   Ended : Monday, November 30, 2026 12:05:30 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Monday, November 30, 2026 12:05:30 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   1	C:\dojo\logs\
+	  *EXTRA File 		       7	new.txt
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         1         0         1         0         0         1
+   Bytes :     1.0 k         0     1.0 k         0         0         7
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Monday, November 30, 2026 12:05:30 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Monday, November 30, 2026 12:05:30 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   1	C:\dojo\logs\
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         1         0         1         0         0         0
+   Bytes :     1.0 k         0     1.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Monday, November 30, 2026 12:05:30 AM
+
