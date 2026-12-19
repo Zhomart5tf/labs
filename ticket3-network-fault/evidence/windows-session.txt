@@ -1,0 +1,156 @@
+Windows VM (CMD) — raw output, in the order the commands were run.
+
+==================== BASELINE (before the fault) ====================
+
+C:\Users\student>ipconfig
+
+Windows IP Configuration
+
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : localdomain
+   Link-local IPv6 Address . . . . . : fe80::f5d6:ed87:a9f5:d632%6
+   IPv4 Address. . . . . . . . . . . : 192.168.134.132
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.134.2
+
+C:\Users\student>ping 192.168.134.2
+
+Pinging 192.168.134.2 with 32 bytes of data:
+Reply from 192.168.134.2: bytes=32 time<1ms TTL=128
+Reply from 192.168.134.2: bytes=32 time<1ms TTL=128
+Reply from 192.168.134.2: bytes=32 time<1ms TTL=128
+Reply from 192.168.134.2: bytes=32 time<1ms TTL=128
+
+Ping statistics for 192.168.134.2:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\Users\student>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=189ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=198ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=182ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=237ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 182ms, Maximum = 237ms, Average = 201ms
+
+C:\Users\student>nslookup google.com
+Server:  UnKnown
+Address:  192.168.134.2
+
+Name:    google.com.localdomain
+Address:  142.251.13.138
+
+==================== FAULT INJECTION ====================
+
+(first attempt, normal CMD — mistyped flushdns)
+Error: unrecognized or incomplete command line.
+[ipconfig help text omitted]
+
+Successfully flushed the DNS Resolver Cache.
+
+C:\Users\student>netsh interface ip show dns "Ethernet0"
+
+Configuration for interface "Ethernet0"
+    DNS servers configured through DHCP:  192.168.134.2
+    Register with which suffix:           Primary only
+
+(second attempt, Administrator CMD)
+Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+
+C:\Windows\System32>netsh interface ip show dns "Ethernet0"
+
+Configuration for interface "Ethernet0"
+    Statically Configured DNS Servers:    10.10.10.10
+    Register with which suffix:           Primary only
+
+==================== DIAGNOSIS ====================
+
+>ping google.com
+Ping request could not find host google.com. Please check the name and try again.
+
+>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=152ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=136ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=127ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=135ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 127ms, Maximum = 152ms, Average = 137ms
+
+>nslookup google.com
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  10.10.10.10
+
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+*** Request to UnKnown timed-out
+
+>netsh interface ip show dns "Ethernet0"
+    Statically Configured DNS Servers:    10.10.10.10
+    Register with which suffix:           Primary only
+
+>nslookup google.com 192.168.134.2
+Server:  UnKnown
+Address:  192.168.134.2
+
+Name:    google.com.localdomain
+Address:  142.251.14.139
+
+>netsh interface ip set dns name="Ethernet0" dhcp
+>ipconfig /flushdns
+>netsh interface ip show dns "Ethernet0"
+
+Configuration for interface "Ethernet0"
+    DNS servers configured through DHCP:  192.168.134.2
+    Register with which suffix:           Primary only
+
+>ping google.com
+
+Pinging google.com [142.251.14.139] with 32 bytes of data:
+Reply from 142.251.14.139: bytes=32 time=133ms TTL=128
+Reply from 142.251.14.139: bytes=32 time=169ms TTL=128
+Reply from 142.251.14.139: bytes=32 time=141ms TTL=128
+Reply from 142.251.14.139: bytes=32 time=140ms TTL=128
+
+Ping statistics for 142.251.14.139:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 133ms, Maximum = 169ms, Average = 145ms
+
+>shutdown /r /t 0
+
+(after reboot)
+>ping google.com
+
+Pinging google.com [142.251.20.102] with 32 bytes of data:
+Reply from 142.251.20.102: bytes=32 time=148ms TTL=128
+Reply from 142.251.20.102: bytes=32 time=167ms TTL=128
+Reply from 142.251.20.102: bytes=32 time=126ms TTL=128
+Reply from 142.251.20.102: bytes=32 time=118ms TTL=128
+
+Ping statistics for 142.251.20.102:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 118ms, Maximum = 167ms, Average = 139ms
